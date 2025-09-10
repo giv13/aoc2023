@@ -20,8 +20,7 @@ public class Day3 {
     }
 
     private void readFile() {
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(filePath));
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 schematic.add(line);

@@ -16,8 +16,7 @@ public class Day2 {
     }
 
     private void readFile() {
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(filePath));
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 List<int[]> sets = new ArrayList<>();
@@ -38,7 +37,6 @@ public class Day2 {
                     games.put(Integer.parseInt(matcher.group(1)), sets);
                 }
             }
-            reader.close();
         } catch (FileNotFoundException e) {
             System.out.println("File not found!");
         } catch (IOException e) {

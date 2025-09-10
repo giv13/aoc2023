@@ -17,8 +17,7 @@ public class Day4 {
     }
 
     private void readFile() {
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(filePath));
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 Pattern pattern = Pattern.compile("Card +\\d+: +([\\d ]+) \\| +([\\d ]+)");
