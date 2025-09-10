@@ -1,7 +1,3 @@
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -9,27 +5,18 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Day1 {
-    private final String filePath;
+public class Day1 extends Day {
     private final List<String> rows = new ArrayList<>();
     private final Map<String, Integer> numbers = new HashMap<>(Map.of("one", 1, "two", 2, "three", 3, "four", 4, "five", 5, "six", 6, "seven", 7, "eight", 8,"nine", 9));
 
     public Day1(String filePath) {
-        this.filePath = filePath;
+        super(filePath);
         readFile();
     }
 
-    private void readFile() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                rows.add(line);
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found!");
-        } catch (IOException e) {
-            System.out.println("I/O error!");
-        }
+    @Override
+    protected void processLine(String line) {
+        rows.add(line);
     }
 
     public int getSum() {

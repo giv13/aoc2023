@@ -1,40 +1,26 @@
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-public class Day4 {
-    private final String filePath;
+public class Day4 extends Day {
     private final List<PairOfSets> pairs = new ArrayList<>();
 
     public Day4(String filePath) {
-        this.filePath = filePath;
+        super(filePath);
         readFile();
     }
 
-    private void readFile() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                Pattern pattern = Pattern.compile("Card +\\d+: +([\\d ]+) \\| +([\\d ]+)");
-                Matcher matcher = pattern.matcher(line);
-                if (matcher.matches()) {
-                    PairOfSets pair = new PairOfSets(
-                            stringToSet(matcher.group(1)),
-                            stringToSet(matcher.group(2))
-                    );
-                    pairs.add(pair);
-                }
-
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found!");
-        } catch (IOException e) {
-            System.out.println("I/O error!");
+    @Override
+    protected void processLine(String line) {
+        Pattern pattern = Pattern.compile("Card +\\d+: +([\\d ]+) \\| +([\\d ]+)");
+        Matcher matcher = pattern.matcher(line);
+        if (matcher.matches()) {
+            PairOfSets pair = new PairOfSets(
+                    stringToSet(matcher.group(1)),
+                    stringToSet(matcher.group(2))
+            );
+            pairs.add(pair);
         }
     }
 

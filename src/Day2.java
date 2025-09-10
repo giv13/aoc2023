@@ -1,46 +1,36 @@
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Day2 {
-    private final String filePath;
+public class Day2 extends Day {
     private final Map<Integer, List<int[]>> games = new HashMap<>();
 
     public Day2(String filePath) {
-        this.filePath = filePath;
+        super(filePath);
         readFile();
     }
 
-    private void readFile() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                List<int[]> sets = new ArrayList<>();
-                String[] split = line.split(":\\s?");
-                for (String set : split[1].split(";\\s?")) {
-                    int[] cubes = new int[3];
-                    int i = 0;
-                    for (String color : new String[]{"red", "green", "blue"}) {
-                        Pattern pattern = Pattern.compile("(\\d*) " + color);
-                        Matcher matcher = pattern.matcher(set);
-                        cubes[i++] = matcher.find() ? Integer.parseInt(matcher.group(1)) : 0;
-                    }
-                    sets.add(cubes);
-                }
-                Pattern pattern = Pattern.compile("Game (\\d*)");
-                Matcher matcher = pattern.matcher(split[0]);
-                if (matcher.find()) {
-                    games.put(Integer.parseInt(matcher.group(1)), sets);
-                }
+    @Override
+    protected void processLine(String line) {
+        List<int[]> sets = new ArrayList<>();
+        String[] split = line.split(":\\s?");
+        for (String set : split[1].split(";\\s?")) {
+            int[] cubes = new int[3];
+            int i = 0;
+            for (String color : new String[]{"red", "green", "blue"}) {
+                Pattern pattern = Pattern.compile("(\\d*) " + color);
+                Matcher matcher = pattern.matcher(set);
+                cubes[i++] = matcher.find() ? Integer.parseInt(matcher.group(1)) : 0;
             }
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found!");
-        } catch (IOException e) {
-            System.out.println("I/O error!");
+            sets.add(cubes);
+        }
+        Pattern pattern = Pattern.compile("Game (\\d*)");
+        Matcher matcher = pattern.matcher(split[0]);
+        if (matcher.find()) {
+            games.put(Integer.parseInt(matcher.group(1)), sets);
         }
     }
 

@@ -1,7 +1,3 @@
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -9,28 +5,19 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Day3 {
-    private final String filePath;
+public class Day3 extends Day {
     private final List<String> schematic = new ArrayList<>();
     private int rowLength;
 
     public Day3(String filePath) {
-        this.filePath = filePath;
+        super(filePath);
         readFile();
     }
 
-    private void readFile() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                schematic.add(line);
-                if (rowLength == 0) rowLength = line.length();
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found!");
-        } catch (IOException e) {
-            System.out.println("I/O error!");
-        }
+    @Override
+    protected void processLine(String line) {
+        schematic.add(line);
+        if (rowLength == 0) rowLength = line.length();
     }
 
     private Map<String, List<Integer>> findAdjacentNumbers(String regexNumber, String regexSymbol) {
